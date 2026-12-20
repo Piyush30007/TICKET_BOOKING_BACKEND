@@ -42,6 +42,8 @@ def client() -> TestClient:
     app.include_router(test_router)
 
     with (
+        patch("src.main.DatabaseClient.get_instance", new_callable=AsyncMock),
+        patch("src.main.DatabaseClient.close", new_callable=AsyncMock),
         patch("src.main.RedisClient.get_instance", new_callable=AsyncMock),
         patch("src.main.RedisClient.close", new_callable=AsyncMock),
         TestClient(app) as test_client,

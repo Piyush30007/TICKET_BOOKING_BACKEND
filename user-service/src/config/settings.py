@@ -31,6 +31,14 @@ class Settings(BaseSettings):
     redis_retry_delay: float = 1.0
     redis_socket_timeout: float = 5.0
 
+    # Database (PostgreSQL) Configuration
+    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/user_db"
+    db_pool_size: int = 10
+    db_max_overflow: int = 20
+    db_echo: bool = False
+    db_max_retries: int = 3
+    db_retry_delay: float = 1.0
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

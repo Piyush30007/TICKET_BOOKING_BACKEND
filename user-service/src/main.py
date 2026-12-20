@@ -12,6 +12,7 @@ if str(SERVICE_ROOT) not in sys.path:
 import uvicorn
 from fastapi import FastAPI
 
+from src.config.database import DatabaseClient
 from src.config.logger import get_logger, setup_logger
 from src.config.redis import RedisClient
 from src.config.settings import get_settings
@@ -36,6 +37,11 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         f"(debug={settings.debug})"
     )
     try:
+        await DatabaseClient.get_instance()
+    except ConnectionError as exc:
+        logger.error(f"PostgreSQL unavailable during startup: {exc}")
+
+    try:
         await RedisClient.get_instance()
     except ConnectionError as exc:
         logger.error(f"Redis unavailable during startup: {exc}")
@@ -44,6 +50,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
     # Shutdown lifecycle
     await RedisClient.close()
+    await DatabaseClient.close()
     logger.info(f"Shutting down {settings.service_name} gracefully.")
 
 
