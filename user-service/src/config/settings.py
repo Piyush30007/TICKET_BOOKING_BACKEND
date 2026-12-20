@@ -19,20 +19,20 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     # CORS Configuration
-    allowed_origins: list[str] = ["http://localhost:3000", "http://localhost:8000"]
+    allowed_origins: list[str] | str = ["http://localhost:3000", "http://localhost:8000"]
     cors_allow_credentials: bool = True
 
     # Security Headers
     enable_hsts: bool = False
 
     # Redis Configuration
-    redis_url: str = "redis://localhost:6379/0"
+    redis_url: str = ""
     redis_max_retries: int = 3
     redis_retry_delay: float = 1.0
     redis_socket_timeout: float = 5.0
 
     # Database (PostgreSQL) Configuration
-    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/user_db"
+    database_url: str = ""
     db_pool_size: int = 10
     db_max_overflow: int = 20
     db_echo: bool = False
