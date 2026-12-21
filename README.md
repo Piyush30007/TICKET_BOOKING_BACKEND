@@ -1,6 +1,6 @@
-# IRCTC Backend Microservices
+# Ticket Booking  Backend Microservices
 
-Production-grade IRCTC-inspired railway booking backend microservices architecture built with Python and FastAPI.
+Production-grade Ticket booking backend microservices architecture built with Python and FastAPI.
 
 ## Microservices Architecture
 
