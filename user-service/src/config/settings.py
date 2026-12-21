@@ -46,6 +46,11 @@ class Settings(BaseSettings):
     sendgrid_from_name: str = "Ticket Booking System"
     sendgrid_timeout_seconds: float = 10.0
     otp_expire_minutes: int = 5
+    otp_hmac_secret: str = "dev-otp-hmac-secret-change-in-production"
+    otp_rate_max: int = 5
+    otp_rate_window_seconds: int = 3600
+    otp_attempt_max: int = 5
+    bcrypt_rounds: int = 12
 
     model_config = SettingsConfigDict(
         env_file=".env",

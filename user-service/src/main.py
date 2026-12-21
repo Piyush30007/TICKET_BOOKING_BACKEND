@@ -22,6 +22,7 @@ from src.middlewares import (
     setup_cors_middleware,
     setup_security_middleware,
 )
+from src.routers import auth_router
 
 settings = get_settings()
 logger = get_logger("main")
@@ -76,7 +77,10 @@ def create_app() -> FastAPI:
     setup_cors_middleware(app)
     app.add_middleware(RequestLoggingMiddleware)
 
-    # 3. Base / Root Endpoints
+    # 3. Feature Routers
+    app.include_router(auth_router)
+
+    # 4. Base / Root Endpoints
     @app.get(
         "/",
         summary="Service Root",
