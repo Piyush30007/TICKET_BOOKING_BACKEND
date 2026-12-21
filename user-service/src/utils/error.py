@@ -123,6 +123,18 @@ class UnprocessableEntityError(AppException):
         super().__init__(message=message, status_code=422, error_code=error_code, details=details)
 
 
+class TooManyRequestsError(AppException):
+    """429 Too Many Requests exception."""
+
+    def __init__(
+        self,
+        message: str = "Too Many Requests",
+        error_code: str = "TOO_MANY_REQUESTS",
+        details: Any = None,
+    ) -> None:
+        super().__init__(message=message, status_code=429, error_code=error_code, details=details)
+
+
 class InternalServerError(AppException):
     """500 Internal Server Error exception."""
 
