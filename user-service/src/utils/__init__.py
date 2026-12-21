@@ -1,3 +1,4 @@
+from src.utils.email import send_email, send_otp_email, verify_otp_email
 from src.utils.error import (
     AppException,
     BadRequestError,
@@ -11,6 +12,9 @@ from src.utils.error import (
 )
 
 __all__ = [
+    "send_email",
+    "send_otp_email",
+    "verify_otp_email",
     "AppException",
     "BadRequestError",
     "ConflictError",

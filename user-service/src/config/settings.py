@@ -39,6 +39,14 @@ class Settings(BaseSettings):
     db_max_retries: int = 3
     db_retry_delay: float = 1.0
 
+    # Email (SendGrid) & OTP Configuration
+    sendgrid_api_url: str = "https://api.sendgrid.com/v3/mail/send"
+    sendgrid_api_key: str = ""
+    sendgrid_from_email: str = "no-reply@ticketbooking.local"
+    sendgrid_from_name: str = "Ticket Booking System"
+    sendgrid_timeout_seconds: float = 10.0
+    otp_expire_minutes: int = 5
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
